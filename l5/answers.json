@@ -1,0 +1,69 @@
+{
+  "q3": {
+    "train_accuracy_default": "0.9703915950334289",
+    "test_accuracy_default": "0.7595419847328244",
+    "tree_depth_default": "21",
+    "top_feature_1": "gender",
+    "top_feature_2": "fare"
+  },
+
+  "q4": {
+    "train_accuracy_depth3": "0.8175740210124164",
+    "test_accuracy_depth3": "0.8129770992366412",
+    "accuracy_comparison_reasoning": "decreasing the depth reduces overfitting as the model does not grow too deep, so training accuracy decreases but test accuracy improves",
+    "most_important_feature_from_plot": "gender",
+    "plot_identification_reasoning": "root node gives the best attribute for split, so the first split feature is most important",
+    "most_important_feature_verified": "gender",
+    "verification_reasoning": "feature importance values show gender has the highest contribution"
+  },
+
+  "q7": {
+    "results_grid": {
+      "columns": ["tree_depth", "train_accuracy", "test_accuracy", "top_feature_1", "top_feature_2"],
+      "after_noise": [
+        { "seed": 0, "tree_depth": "28", "train_accuracy": "0.9580", "test_accuracy": "0.7252", "top_feature_1": "fare", "top_feature_2": "age" },
+        { "seed": 1, "tree_depth": "28", "train_accuracy": "0.9608", "test_accuracy": "0.7481", "top_feature_1": "fare", "top_feature_2": "age" },
+        { "seed": 2, "tree_depth": "23", "train_accuracy": "0.9608", "test_accuracy": "0.7214", "top_feature_1": "fare", "top_feature_2": "age" },
+        { "seed": 3, "tree_depth": "21", "train_accuracy": "0.9561", "test_accuracy": "0.7328", "top_feature_1": "fare", "top_feature_2": "age" },
+        { "seed": 4, "tree_depth": "25", "train_accuracy": "0.9589", "test_accuracy": "0.6985", "top_feature_1": "fare", "top_feature_2": "age" }
+      ]
+    },
+
+    "observation_accuracy": {
+      "answer": "decrease",
+      "reasoning": "noise changes labels so model learns wrong patterns leading to lower accuracy"
+    },
+
+    "observation_depth": {
+      "answer": "increase",
+      "reasoning": "model grows deeper to fit noisy data which increases complexity"
+    },
+
+    "observation_features": {
+      "answer": "change",
+      "reasoning": "noise affects feature-label relation so important features can shift"
+    }
+  },
+
+  "q9": {
+    "q9_1": {
+      "answer": "overfitting",
+      "reasoning": "training accuracy increases with depth while test accuracy first increases and then decreases because the model starts fitting noise"
+    },
+
+    "q9_2": {
+      "best_depth": "3",
+      "best_test_accuracy": "0.8129",
+      "deployment_choice": "depth 3",
+      "reasoning": "depth 3 gives best test accuracy and avoids overfitting"
+    },
+
+    "q9_3": {
+      "gap_at_depth_3": "small",
+      "gap_at_depth_10": "large",
+      "gap_growth": "increases",
+      "answer": "gap increases with depth",
+      "reasoning": "larger gap shows overfitting and poor generalization at higher depth"
+    }
+  }
+}
